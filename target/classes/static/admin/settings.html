@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Settings | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head><body>
+<aside class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">QUALIX</div><div class="sidebar-logo-sub">Consulting</div><div class="sidebar-logo-role">Admin Panel</div></div>
+<div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar" id="adminInitial">A</div><div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div><button class="btn-logout" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button></div></div></aside>
+<main class="main">
+<header class="topbar">
+  <div class="topbar-title"><i class="fa-solid fa-gear" style="color:var(--gold);margin-right:8px"></i>Site Settings</div>
+  <div class="topbar-right"><button class="btn btn-gold" onclick="saveSettings()"><i class="fa-solid fa-save"></i>Save All Settings</button></div>
+</header>
+<div class="page-content">
+  <div id="settingsContainer"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading settings…</p></div></div>
+</div>
+</main>
+<div id="toast-container"></div>
+<script src="/admin/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{initLayout();loadSettings();});</script>
+</body></html>

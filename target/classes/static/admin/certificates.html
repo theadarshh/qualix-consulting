@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Certificates | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<aside class="sidebar">
+  <div class="sidebar-logo"><div class="sidebar-logo-name">QUALIX</div><div class="sidebar-logo-sub">Consulting</div><div class="sidebar-logo-role">Admin Panel</div></div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <button class="nav-item" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard</button>
+    <button class="nav-item" data-page="inquiries"><i class="fa-solid fa-inbox"></i>Inquiries</button>
+    <div class="nav-section">Content</div>
+    <button class="nav-item" data-page="services"><i class="fa-solid fa-certificate"></i>Services</button>
+    <button class="nav-item" data-page="training"><i class="fa-solid fa-graduation-cap"></i>Training Programs</button>
+    <button class="nav-item" data-page="testimonials"><i class="fa-solid fa-comment-dots"></i>Testimonials</button>
+    <button class="nav-item" data-page="blog"><i class="fa-solid fa-newspaper"></i>Blog / Articles</button>
+    <button class="nav-item active" data-page="certificates"><i class="fa-solid fa-medal"></i>Certificates</button>
+    <div class="nav-section">System</div>
+    <button class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i>Site Settings</button>
+    <a class="nav-item" href="/index.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i>View Website</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="adminInitial">A</div>
+      <div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div>
+      <button class="btn-logout" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-title"><i class="fa-solid fa-medal" style="color:var(--gold);margin-right:8px"></i>Certificates &amp; Achievements</div>
+    <div class="topbar-right">
+      <button class="btn btn-gold" onclick="openAddCert()"><i class="fa-solid fa-plus"></i>Add Certificate</button>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <!-- Info Banner -->
+    <div class="content-card" style="border-left:4px solid var(--gold);margin-bottom:20px">
+      <div class="card-body" style="display:flex;align-items:center;gap:14px">
+        <i class="fa-solid fa-circle-info" style="color:var(--gold);font-size:1.3rem;flex-shrink:0"></i>
+        <p style="margin:0;font-size:.84rem;color:var(--muted)">
+          <strong style="color:var(--text)">Supported files:</strong> JPG, PNG, PDF (max 10 MB).
+          Active certificates display in the <strong>Trust &amp; Credentials</strong> section on the public website.
+          PDF files show a preview card with a "View Certificate" button.
+        </p>
+      </div>
+    </div>
+
+    <!-- Grid view -->
+    <div class="content-card">
+      <div class="card-header"><span class="card-title">All Certificates</span></div>
+      <div id="certGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:18px">
+        <div class="empty-state" style="grid-column:1/-1">
+          <i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="certModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <h3 id="certModalTitle">Add Certificate</h3>
+      <button onclick="closeCertModal()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="field">
+        <label>Title *</label>
+        <input type="text" id="certTitle" placeholder="e.g. IMS Lead Auditor Certificate" required>
+      </div>
+      <div class="field">
+        <label>Short Description</label>
+        <textarea id="certDesc" rows="2" placeholder="Brief description (optional)…"></textarea>
+      </div>
+      <div class="field">
+        <label>Display Order</label>
+        <input type="number" id="certOrder" value="0">
+      </div>
+      <div class="field">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+          <label class="toggle"><input type="checkbox" id="certActive" checked><span class="toggle-slider"></span></label>
+          Active (visible on website)
+        </label>
+      </div>
+      <div class="field">
+        <label>Upload File <span style="color:var(--muted);font-weight:400">(JPG / PNG / PDF)</span></label>
+        <input type="file" id="certFile" accept=".jpg,.jpeg,.png,.pdf"
+               style="padding:9px;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--r);width:100%;font-family:inherit;font-size:.875rem">
+        <div id="certFilePreview" style="margin-top:10px;display:none"></div>
+        <p id="certCurrentFile" style="font-size:.78rem;color:var(--muted);margin-top:6px"></p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="closeCertModal()">Cancel</button>
+      <button class="btn btn-gold" id="certSaveBtn" onclick="saveCert()"><i class="fa-solid fa-save"></i>Save Certificate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h4>Delete Certificate?</h4>
+    <p id="confirmMsg">This will also remove the uploaded file. This action cannot be undone.</p>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="confirmNo">Cancel</button>
+      <button class="btn btn-danger" id="confirmYes">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="/admin/js/admin.js"></script>
+<script>
+let _certs = [];
+let _editId = null;
+
+document.addEventListener('DOMContentLoaded', () => {
+  initLayout();
+  loadCerts();
+
+  // File preview
+  document.getElementById('certFile').addEventListener('change', function() {
+    const file = this.files[0];
+    const preview = document.getElementById('certFilePreview');
+    if (!file) { preview.style.display = 'none'; return; }
+    preview.style.display = 'block';
+    if (file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        preview.innerHTML = `<img src="${e.target.result}" style="max-height:120px;border-radius:var(--r);border:1px solid var(--border)">`;
+      };
+      reader.readAsDataURL(file);
+    } else {
+      preview.innerHTML = `<div style="display:flex;align-items:center;gap:8px;padding:10px;background:var(--bg);border-radius:var(--r)"><i class="fa-solid fa-file-pdf" style="color:var(--red);font-size:1.4rem"></i><span style="font-size:.84rem">${file.name}</span></div>`;
+    }
+  });
+});
+
+async function loadCerts() {
+  try {
+    const r = await Api.get('/api/v1/admin/certificates');
+    _certs = r.data || [];
+    renderCerts();
+  } catch { showToastErr('Failed to load certificates'); }
+}
+
+function renderCerts() {
+  const grid = document.getElementById('certGrid');
+  if (!_certs.length) {
+    grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1"><i class="fa-solid fa-medal"></i><p>No certificates yet. Click "Add Certificate" to upload one.</p></div>`;
+    return;
+  }
+  grid.innerHTML = _certs.map(c => `
+    <div style="background:var(--bg);border-radius:var(--r-lg);border:1px solid var(--border);overflow:hidden;transition:.2s" onmouseover="this.style.boxShadow='0 4px 16px rgba(0,0,0,.1)'" onmouseout="this.style.boxShadow='none'">
+      <!-- Thumbnail -->
+      <div style="height:160px;background:var(--surface);display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--border);overflow:hidden;position:relative">
+        ${c.fileType === 'pdf'
+          ? `<div style="text-align:center"><i class="fa-solid fa-file-pdf" style="font-size:3rem;color:var(--red);display:block;margin-bottom:8px"></i><span style="font-size:.74rem;color:var(--muted)">${esc(c.originalFileName||'PDF Document')}</span></div>`
+          : c.filePath
+            ? `<img src="${esc(c.filePath)}" alt="${esc(c.title)}" style="width:100%;height:100%;object-fit:cover">`
+            : `<i class="fa-solid fa-image" style="font-size:2.5rem;color:var(--light)"></i>`
+        }
+        <span style="position:absolute;top:8px;right:8px;padding:3px 10px;border-radius:100px;font-size:.68rem;font-weight:700;background:${c.active?'#dcfce7':'#f1f5f9'};color:${c.active?'#166534':'#64748b'}">${c.active?'Active':'Hidden'}</span>
+      </div>
+      <!-- Info -->
+      <div style="padding:14px 16px">
+        <div style="font-weight:700;font-size:.88rem;color:var(--text);margin-bottom:4px">${esc(c.title)}</div>
+        ${c.description ? `<p style="font-size:.76rem;color:var(--muted);line-height:1.45;margin-bottom:10px">${esc(c.description)}</p>` : ''}
+        <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-top:8px">
+          ${c.filePath && c.fileType==='pdf' ? `<a href="${esc(c.filePath)}" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-eye"></i>View</a>` : ''}
+          ${c.filePath && c.fileType==='image' ? `<a href="${esc(c.filePath)}" target="_blank" class="btn btn-outline btn-sm"><i class="fa-solid fa-expand"></i>Preview</a>` : ''}
+          <button class="btn btn-outline btn-sm btn-icon" title="Edit" onclick="openEditCert(${c.id})"><i class="fa-solid fa-pen"></i></button>
+          <button class="btn btn-danger btn-sm btn-icon" title="Delete" onclick="deleteCert(${c.id})"><i class="fa-solid fa-trash"></i></button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openAddCert() {
+  _editId = null;
+  document.getElementById('certTitle').value = '';
+  document.getElementById('certDesc').value = '';
+  document.getElementById('certOrder').value = '0';
+  document.getElementById('certActive').checked = true;
+  document.getElementById('certFile').value = '';
+  document.getElementById('certFilePreview').style.display = 'none';
+  document.getElementById('certCurrentFile').textContent = '';
+  document.getElementById('certModalTitle').textContent = 'Add Certificate';
+  document.getElementById('certModal').classList.add('open');
+}
+
+function openEditCert(id) {
+  const c = _certs.find(x => x.id === id);
+  if (!c) return;
+  _editId = id;
+  document.getElementById('certTitle').value = c.title || '';
+  document.getElementById('certDesc').value = c.description || '';
+  document.getElementById('certOrder').value = c.displayOrder || 0;
+  document.getElementById('certActive').checked = !!c.active;
+  document.getElementById('certFile').value = '';
+  document.getElementById('certFilePreview').style.display = 'none';
+  document.getElementById('certCurrentFile').textContent = c.originalFileName ? `Current file: ${c.originalFileName}` : '';
+  document.getElementById('certModalTitle').textContent = 'Edit Certificate';
+  document.getElementById('certModal').classList.add('open');
+}
+
+function closeCertModal() {
+  document.getElementById('certModal').classList.remove('open');
+}
+
+async function saveCert() {
+  const title = document.getElementById('certTitle').value.trim();
+  if (!title) { toast('Title is required.', 'error'); return; }
+
+  const btn = document.getElementById('certSaveBtn');
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving…';
+
+  const fd = new FormData();
+  fd.append('title',        title);
+  fd.append('description',  document.getElementById('certDesc').value.trim());
+  fd.append('displayOrder', document.getElementById('certOrder').value || '0');
+  fd.append('active',       document.getElementById('certActive').checked ? 'true' : 'false');
+  const fileInput = document.getElementById('certFile');
+  if (fileInput.files[0]) fd.append('file', fileInput.files[0]);
+
+  try {
+    const url    = _editId ? `/api/v1/admin/certificates/${_editId}` : '/api/v1/admin/certificates';
+    const method = _editId ? 'PUT' : 'POST';
+    const r = await fetch(url, {
+      method,
+      headers: { 'Authorization': 'Bearer ' + Auth.token() },
+      body: fd
+    });
+    const d = await r.json();
+    if (d.success) {
+      toast(_editId ? 'Certificate updated!' : 'Certificate added!');
+      closeCertModal();
+      loadCerts();
+    } else {
+      toast(d.message || 'Save failed.', 'error');
+    }
+  } catch { toast('Server error. Please try again.', 'error'); }
+  finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-save"></i>Save Certificate';
+  }
+}
+
+function deleteCert(id) {
+  const overlay = document.getElementById('confirmOverlay');
+  overlay.classList.add('open');
+  document.getElementById('confirmYes').onclick = async () => {
+    overlay.classList.remove('open');
+    try {
+      await Api.delete('/api/v1/admin/certificates/' + id);
+      toast('Certificate deleted');
+      loadCerts();
+    } catch { toast('Delete failed', 'error'); }
+  };
+  document.getElementById('confirmNo').onclick = () => overlay.classList.remove('open');
+}
+
+function showToastErr(msg) { toast(msg, 'error'); }
+function esc(s) { const d = document.createElement('div'); d.textContent = s||''; return d.innerHTML; }
+</script>
+</body>
+</html>

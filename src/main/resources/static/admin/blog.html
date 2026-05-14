@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Blog | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head><body>
+<aside class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">QUALIX</div><div class="sidebar-logo-sub">Consulting</div><div class="sidebar-logo-role">Admin Panel</div></div>
+<div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar" id="adminInitial">A</div><div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div><button class="btn-logout" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button></div></div></aside>
+<main class="main">
+<header class="topbar">
+  <div class="topbar-title"><i class="fa-solid fa-newspaper" style="color:var(--gold);margin-right:8px"></i>Blog / Knowledge Center</div>
+  <div class="topbar-right"><button class="btn btn-gold" onclick="openAddPost()"><i class="fa-solid fa-plus"></i>New Article</button></div>
+</header>
+<div class="page-content">
+  <div class="content-card">
+    <div class="card-header"><span class="card-title">All Blog Posts</span></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Title / Slug</th><th>Category</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+      <tbody id="blogTableBody"><tr><td colspan="5"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p></div></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</main>
+<!-- Blog Modal -->
+<div class="modal-overlay" id="postModal"><div class="modal" style="max-width:680px">
+  <div class="modal-header"><h3 id="postModalTitle">New Blog Post</h3><button onclick="Modal.close('postModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body"><form id="postForm">
+    <div class="field"><label>Title *</label><input name="title" required placeholder="Article title…"></div>
+    <div class="field-row">
+      <div class="field"><label>Slug (URL)</label><input name="slug" placeholder="auto-generated-from-title"></div>
+      <div class="field"><label>Category</label><select name="category"><option value="ISO Consulting">ISO Consulting</option><option value="Quality Management">Quality Management</option><option value="Automotive">Automotive</option><option value="Aerospace">Aerospace</option><option value="Training">Training</option><option value="Calibration">Calibration</option><option value="Industry News">Industry News</option></select></div>
+    </div>
+    <div class="field"><label>Excerpt / Summary</label><textarea name="excerpt" rows="2" placeholder="Brief description shown in listing…"></textarea></div>
+    <div class="field"><label>Content</label><textarea name="content" rows="8" placeholder="Full article content (HTML or plain text)…"></textarea></div>
+    <div class="field"><label>Featured Image URL</label><input name="featuredImage" placeholder="https://…/image.jpg"></div>
+    <div class="field"><label>Tags (comma-separated)</label><input name="tags" placeholder="ISO 9001, Quality, Certification"></div>
+    <div class="field-row">
+      <div class="field"><label>Meta Title (SEO)</label><input name="metaTitle" placeholder="SEO title…"></div>
+      <div class="field"><label>Meta Description (SEO)</label><input name="metaDescription" placeholder="SEO description…"></div>
+    </div>
+    <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><label class="toggle"><input type="checkbox" name="published"><span class="toggle-slider"></span></label>Published (visible on website)</label></div>
+  </form></div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="Modal.close('postModal')">Cancel</button><button class="btn btn-gold" onclick="savePost()"><i class="fa-solid fa-save"></i>Save Article</button></div>
+</div></div>
+<div id="toast-container"></div>
+<div class="confirm-overlay" id="confirmOverlay"><div class="confirm-box"><h4>Are you sure?</h4><p id="confirmMsg"></p><div class="confirm-actions"><button class="btn btn-outline" id="confirmNo">Cancel</button><button class="btn btn-danger" id="confirmYes">Delete</button></div></div></div>
+<script src="/admin/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{initLayout();loadPosts();});</script>
+</body></html>

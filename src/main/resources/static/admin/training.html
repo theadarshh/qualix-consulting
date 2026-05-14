@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Training Programs | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-name">QUALIX</div>
+    <div class="sidebar-logo-sub">Consulting</div>
+    <div class="sidebar-logo-role">Admin Panel</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <button class="nav-item" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard</button>
+    <button class="nav-item" data-page="inquiries"><i class="fa-solid fa-inbox"></i>Inquiries</button>
+    <div class="nav-section">Content</div>
+    <button class="nav-item" data-page="services"><i class="fa-solid fa-certificate"></i>Services</button>
+    <button class="nav-item active" data-page="training"><i class="fa-solid fa-graduation-cap"></i>Training Programs</button>
+    <button class="nav-item" data-page="testimonials"><i class="fa-solid fa-comment-dots"></i>Testimonials</button>
+    <button class="nav-item" data-page="blog"><i class="fa-solid fa-newspaper"></i>Blog / Articles</button>
+    <div class="nav-section">System</div>
+    <button class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i>Site Settings</button>
+    <a class="nav-item" href="/index.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i>View Website</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="adminInitial">A</div>
+      <div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div>
+      <button class="btn-logout" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-title"><i class="fa-solid fa-graduation-cap" style="color:var(--gold);margin-right:8px"></i>Training Programs</div>
+    <div class="topbar-right">
+      <span class="topbar-badge">QUALIX Admin</span>
+      <button class="btn btn-gold" onclick="openAddTraining()"><i class="fa-solid fa-plus"></i>Add Program</button>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <div class="content-card">
+      <div class="card-header">
+        <span class="card-title">All Training Programs</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Duration</th>
+              <th>Price</th>
+              <th>Show Price</th>
+              <th>Status</th>
+              <th>Created</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="trnTableBody">
+            <tr><td colspan="7"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- Add / Edit Modal -->
+<div class="modal-overlay" id="trnModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3 id="trnModalTitle">Add Training Program</h3>
+      <button onclick="Modal.close('trnModal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <form id="trnForm">
+        <div class="field">
+          <label>Title *</label>
+          <input name="title" required placeholder="e.g. Internal Auditor Training">
+        </div>
+        <div class="field">
+          <label>Description</label>
+          <textarea name="description" rows="3"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Duration</label>
+            <input name="duration" placeholder="e.g. 2 Days">
+          </div>
+          <div class="field">
+            <label>Mode</label>
+            <select name="mode">
+              <option>Online / Offline</option>
+              <option>Online Only</option>
+              <option>Offline Only</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Target Audience</label>
+          <input name="targetAudience" placeholder="e.g. Quality Managers, Auditors">
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Price (INR)</label>
+            <input name="price" type="number" placeholder="e.g. 8000">
+          </div>
+          <div class="field">
+            <label>Icon Class</label>
+            <input name="iconClass" placeholder="fa-solid fa-graduation-cap">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label>Display Order</label>
+            <input name="displayOrder" type="number" value="0">
+          </div>
+          <div class="field">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;margin-top:24px">
+              <label class="toggle"><input type="checkbox" name="active" checked><span class="toggle-slider"></span></label>
+              Active
+            </label>
+          </div>
+        </div>
+        <div class="field">
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer">
+            <label class="toggle"><input type="checkbox" name="showPrice" checked><span class="toggle-slider"></span></label>
+            Display Price on Website
+          </label>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="Modal.close('trnModal')">Cancel</button>
+      <button class="btn btn-gold" onclick="saveTrn()">Save Program</button>
+    </div>
+  </div>
+</div>
+
+<!-- Confirm Delete -->
+<div class="confirm-overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <h4>Are you sure?</h4>
+    <p id="confirmMsg"></p>
+    <div class="confirm-actions">
+      <button class="btn btn-outline" id="confirmNo">Cancel</button>
+      <button class="btn btn-danger" id="confirmYes">Delete</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="/admin/js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initLayout();
+  loadTraining();
+});
+</script>
+</body>
+</html>
