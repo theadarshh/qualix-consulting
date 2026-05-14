@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Testimonials | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head><body>
+<aside class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">QUALIX</div><div class="sidebar-logo-sub">Consulting</div><div class="sidebar-logo-role">Admin Panel</div></div>
+<div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar" id="adminInitial">A</div><div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div><button class="btn-logout" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button></div></div></aside>
+<main class="main"><header class="topbar"><div class="topbar-title"><i class="fa-solid fa-comment-dots" style="color:var(--gold);margin-right:8px"></i>Testimonials</div><div class="topbar-right"><button class="btn btn-gold" onclick="openAddTestimonial()"><i class="fa-solid fa-plus"></i>Add Testimonial</button></div></header>
+<div class="page-content">
+<div class="content-card" style="border-left:4px solid var(--gold);margin-bottom:18px">
+  <div class="card-body" style="display:flex;align-items:center;gap:14px">
+    <i class="fa-solid fa-circle-info" style="color:var(--gold);font-size:1.3rem;flex-shrink:0"></i>
+    <p style="margin:0;font-size:.84rem;color:var(--muted)"><strong style="color:var(--text)">Testimonials Policy:</strong> The testimonials section on the website is hidden by default and will only appear once you add real client testimonials here. Never add fake testimonials — only add genuine feedback from actual clients.</p>
+  </div>
+</div>
+<div class="content-card"><div class="card-header"><span class="card-title">All Testimonials</span></div>
+<div class="table-wrap"><table><thead><tr><th>Client</th><th>Industry</th><th>Rating</th><th>Status</th><th>Actions</th></tr></thead>
+<tbody id="testiTableBody"><tr><td colspan="5"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p></div></td></tr></tbody></table></div></div>
+</div></main>
+<div class="modal-overlay" id="testiModal"><div class="modal">
+  <div class="modal-header"><h3 id="testiModalTitle">Add Testimonial</h3><button onclick="Modal.close('testiModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body"><form id="testiForm">
+    <div class="field-row">
+      <div class="field"><label>Client Name *</label><input name="clientName" required placeholder="Full name"></div>
+      <div class="field"><label>Designation</label><input name="designation" placeholder="e.g. Quality Manager"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Company</label><input name="company" placeholder="Company name"></div>
+      <div class="field"><label>Industry</label><input name="industry" placeholder="e.g. Automotive"></div>
+    </div>
+    <div class="field"><label>Testimonial Content *</label><textarea name="content" rows="4" required placeholder="Real client feedback in their own words…"></textarea></div>
+    <div class="field-row">
+      <div class="field"><label>Rating (1-5)</label><select name="rating"><option value="5">★★★★★ (5)</option><option value="4">★★★★ (4)</option><option value="3">★★★ (3)</option></select></div>
+      <div class="field"><label>Display Order</label><input name="displayOrder" type="number" value="0"></div>
+    </div>
+    <div class="field"><label style="display:flex;align-items:center;gap:8px;cursor:pointer"><label class="toggle"><input type="checkbox" name="active" checked><span class="toggle-slider"></span></label>Active (visible on website)</label></div>
+  </form></div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="Modal.close('testiModal')">Cancel</button><button class="btn btn-gold" onclick="saveTesti()">Save Testimonial</button></div>
+</div></div>
+<div id="toast-container"></div>
+<div class="confirm-overlay" id="confirmOverlay"><div class="confirm-box"><h4>Are you sure?</h4><p id="confirmMsg"></p><div class="confirm-actions"><button class="btn btn-outline" id="confirmNo">Cancel</button><button class="btn btn-danger" id="confirmYes">Delete</button></div></div></div>
+<script src="/admin/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{initLayout();loadTestimonials();});</script>
+</body></html>

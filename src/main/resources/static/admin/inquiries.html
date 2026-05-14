@@ -1,0 +1,46 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Inquiries | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head><body>
+<aside class="sidebar"><div class="sidebar-logo"><div class="sidebar-logo-name">QUALIX</div><div class="sidebar-logo-sub">Consulting</div><div class="sidebar-logo-role">Admin Panel</div></div>
+<div class="sidebar-footer"><div class="sidebar-user"><div class="sidebar-avatar" id="adminInitial">A</div><div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div><button class="btn-logout" id="logoutBtn"><i class="fa-solid fa-right-from-bracket"></i></button></div></div></aside>
+<main class="main">
+<header class="topbar">
+  <div class="topbar-title"><i class="fa-solid fa-inbox" style="color:var(--gold);margin-right:8px"></i>Lead Inquiries</div>
+  <div class="topbar-right"><span class="topbar-badge">Lead Management</span></div>
+</header>
+<div class="page-content">
+  <div class="toolbar">
+    <div class="search-wrap"><i class="fa-solid fa-search"></i><input class="search-input" id="inqSearchInput" placeholder="Search name, email, company…" oninput="clearTimeout(window._st);window._st=setTimeout(()=>loadInquiries(0,document.getElementById('inqStatusFilter').value,this.value),400)"></div>
+    <select class="filter-select" id="inqStatusFilter" onchange="loadInquiries(0,this.value,document.getElementById('inqSearchInput').value)">
+      <option value="">All Statuses</option>
+      <option value="NEW">New</option>
+      <option value="IN_PROGRESS">In Progress</option>
+      <option value="RESPONDED">Responded</option>
+      <option value="CLOSED">Closed</option>
+    </select>
+  </div>
+  <div class="content-card">
+    <div class="card-header"><span class="card-title">All Inquiries</span></div>
+    <div class="table-wrap">
+      <table><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Company</th><th>Service</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead>
+      <tbody id="inqTableBody"><tr><td colspan="8"><div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p></div></td></tr></tbody>
+      </table>
+    </div>
+    <div id="inqPagination" style="padding:14px 22px;border-top:1px solid var(--border)"></div>
+  </div>
+</div>
+</main>
+<!-- View/Edit Modal -->
+<div class="modal-overlay" id="inqModal"><div class="modal" style="max-width:620px">
+  <div class="modal-header"><h3>Inquiry Details</h3><button onclick="Modal.close('inqModal')"><i class="fa-solid fa-xmark"></i></button></div>
+  <div class="modal-body"><div id="inqDetail"></div></div>
+  <div class="modal-footer"><button class="btn btn-outline" onclick="Modal.close('inqModal')">Close</button><button class="btn btn-gold" onclick="saveInquiryStatus()"><i class="fa-solid fa-save"></i>Save Changes</button></div>
+</div></div>
+<div id="toast-container"></div>
+<div class="confirm-overlay" id="confirmOverlay"><div class="confirm-box"><h4>Are you sure?</h4><p id="confirmMsg"></p><div class="confirm-actions"><button class="btn btn-outline" id="confirmNo">Cancel</button><button class="btn btn-danger" id="confirmYes">Delete</button></div></div></div>
+<script src="/admin/js/admin.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{initLayout();loadInquiries();});</script>
+</body></html>

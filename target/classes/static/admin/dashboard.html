@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Dashboard | QUALIX Admin</title>
+<link rel="stylesheet" href="/admin/css/admin.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-name">QUALIX</div>
+    <div class="sidebar-logo-sub">Consulting</div>
+    <div class="sidebar-logo-role">Admin Panel</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-section">Main</div>
+    <button class="nav-item active" data-page="dashboard"><i class="fa-solid fa-gauge-high"></i>Dashboard</button>
+    <button class="nav-item" data-page="inquiries"><i class="fa-solid fa-inbox"></i>Inquiries</button>
+    <div class="nav-section">Content</div>
+    <button class="nav-item" data-page="services"><i class="fa-solid fa-certificate"></i>Services</button>
+    <button class="nav-item" data-page="training"><i class="fa-solid fa-graduation-cap"></i>Training Programs</button>
+    <button class="nav-item" data-page="testimonials"><i class="fa-solid fa-comment-dots"></i>Testimonials</button>
+    <button class="nav-item" data-page="blog"><i class="fa-solid fa-newspaper"></i>Blog / Articles</button>
+    <div class="nav-section">System</div>
+    <button class="nav-item" data-page="settings"><i class="fa-solid fa-gear"></i>Site Settings</button>
+    <a class="nav-item" href="/index.html" target="_blank"><i class="fa-solid fa-arrow-up-right-from-square"></i>View Website</a>
+  </nav>
+  <div class="sidebar-footer">
+    <div class="sidebar-user">
+      <div class="sidebar-avatar" id="adminInitial">A</div>
+      <div><div class="sidebar-user-name" id="adminName">Admin</div><div class="sidebar-user-email" id="adminEmail"></div></div>
+      <button class="btn-logout" id="logoutBtn" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    </div>
+  </div>
+</aside>
+
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-title"><i class="fa-solid fa-gauge-high" style="color:var(--gold);margin-right:8px"></i>Dashboard Overview</div>
+    <div class="topbar-right">
+      <span class="topbar-badge">QUALIX Admin</span>
+    </div>
+  </header>
+
+  <div class="page-content">
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-ico gold"><i class="fa-solid fa-inbox"></i></div>
+        <div><div class="stat-num" id="stat-inquiries">—</div><div class="stat-lbl">Total Inquiries</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico red"><i class="fa-solid fa-bell"></i></div>
+        <div><div class="stat-num" id="stat-new">—</div><div class="stat-lbl">New Inquiries</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico navy"><i class="fa-solid fa-certificate"></i></div>
+        <div><div class="stat-num" id="stat-services">—</div><div class="stat-lbl">Active Services</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico green"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div><div class="stat-num" id="stat-training">—</div><div class="stat-lbl">Training Programs</div></div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-ico gold"><i class="fa-solid fa-comment-dots"></i></div>
+        <div><div class="stat-num" id="stat-testimonials">—</div><div class="stat-lbl">Testimonials</div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico navy"><i class="fa-solid fa-newspaper"></i></div>
+        <div><div class="stat-num" id="stat-posts">—</div><div class="stat-lbl">Blog Posts</div></div>
+      </div>
+      <div class="stat-card" style="cursor:pointer" onclick="window.location.href='inquiries.html'">
+        <div class="stat-ico green"><i class="fa-solid fa-arrow-trend-up"></i></div>
+        <div>
+          <div class="stat-num" style="font-size:1.2rem;margin-bottom:4px">Manage Inquiries</div>
+          <div class="stat-lbl">View, respond, and track all lead submissions →</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="content-card">
+      <div class="card-header"><span class="card-title">Quick Actions</span></div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px">
+        <button class="btn btn-primary" style="flex-direction:column;gap:8px;padding:18px;height:auto" onclick="window.location.href='services.html'">
+          <i class="fa-solid fa-certificate" style="font-size:1.3rem"></i><span>Manage Services</span>
+        </button>
+        <button class="btn btn-primary" style="flex-direction:column;gap:8px;padding:18px;height:auto" onclick="window.location.href='training.html'">
+          <i class="fa-solid fa-graduation-cap" style="font-size:1.3rem"></i><span>Training Programs</span>
+        </button>
+        <button class="btn btn-primary" style="flex-direction:column;gap:8px;padding:18px;height:auto" onclick="window.location.href='testimonials.html'">
+          <i class="fa-solid fa-comment-dots" style="font-size:1.3rem"></i><span>Testimonials</span>
+        </button>
+        <button class="btn btn-primary" style="flex-direction:column;gap:8px;padding:18px;height:auto" onclick="window.location.href='inquiries.html'">
+          <i class="fa-solid fa-inbox" style="font-size:1.3rem"></i><span>View Inquiries</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Getting Started Guide -->
+    <div class="content-card">
+      <div class="card-header"><span class="card-title"><i class="fa-solid fa-lightbulb" style="color:var(--gold);margin-right:7px"></i>Getting Started</span></div>
+      <div class="card-body">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px">
+          <div style="padding:16px;background:var(--bg);border-radius:var(--r);border-left:3px solid var(--gold)">
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:6px;color:var(--text)"><i class="fa-solid fa-comment-dots" style="color:var(--gold);margin-right:7px"></i>Add Testimonials</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.55">Testimonials are hidden by default. Go to Testimonials → Add real client feedback. They will automatically appear on the website once added.</p>
+          </div>
+          <div style="padding:16px;background:var(--bg);border-radius:var(--r);border-left:3px solid var(--blue)">
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:6px;color:var(--text)"><i class="fa-solid fa-inbox" style="color:var(--blue);margin-right:7px"></i>Monitor Inquiries</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.55">All contact form submissions are saved here. Update status to track progress: New → In Progress → Responded → Closed.</p>
+          </div>
+          <div style="padding:16px;background:var(--bg);border-radius:var(--r);border-left:3px solid var(--green)">
+            <div style="font-weight:700;font-size:.88rem;margin-bottom:6px;color:var(--text)"><i class="fa-solid fa-gear" style="color:var(--green);margin-right:7px"></i>Site Settings</div>
+            <p style="font-size:.8rem;color:var(--muted);line-height:1.55">Update phone, email, address, and WhatsApp number via Settings. These drive all contact information displayed on the website.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div id="toast-container"></div>
+
+<!-- Change Password Modal -->
+<div class="modal-overlay" id="changePwdModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-header">
+      <h3><i class="fa-solid fa-lock" style="color:var(--gold);margin-right:8px"></i>Change Password</h3>
+      <button onclick="document.getElementById('changePwdModal').classList.remove('open')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div id="changePwdAlert" style="display:none;padding:10px 14px;border-radius:var(--r);font-size:.84rem;margin-bottom:14px"></div>
+      <div class="field">
+        <label>Current Password</label>
+        <input type="password" id="currentPwd" placeholder="Enter current password">
+      </div>
+      <div class="field">
+        <label>New Password</label>
+        <input type="password" id="newPwd" placeholder="Min 8 characters">
+      </div>
+      <div class="field">
+        <label>Confirm New Password</label>
+        <input type="password" id="confirmPwd" placeholder="Repeat new password">
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-outline" onclick="document.getElementById('changePwdModal').classList.remove('open')">Cancel</button>
+      <button class="btn btn-gold" id="changePwdBtn" onclick="submitChangePassword()"><i class="fa-solid fa-save"></i>Update Password</button>
+    </div>
+  </div>
+</div>
+
+<script src="/admin/js/admin.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  initLayout();
+  loadDashboard();
+
+  // Attach Change Password to logout area via a small link in sidebar footer
+  const footer = document.querySelector('.sidebar-footer .sidebar-user');
+  if (footer) {
+    const link = document.createElement('button');
+    link.className = 'btn-logout';
+    link.title = 'Change Password';
+    link.innerHTML = '<i class="fa-solid fa-key"></i>';
+    link.style.marginRight = '4px';
+    link.onclick = () => document.getElementById('changePwdModal').classList.add('open');
+    footer.insertBefore(link, document.getElementById('logoutBtn'));
+  }
+});
+
+async function submitChangePassword() {
+  const current = document.getElementById('currentPwd').value.trim();
+  const newPwd  = document.getElementById('newPwd').value.trim();
+  const confirm = document.getElementById('confirmPwd').value.trim();
+  const alertEl = document.getElementById('changePwdAlert');
+  const btn     = document.getElementById('changePwdBtn');
+
+  const showAlert = (msg, ok) => {
+    alertEl.style.display = 'block';
+    alertEl.style.background = ok ? '#dcfce7' : '#fff5f5';
+    alertEl.style.border = ok ? '1px solid #86efac' : '1px solid #fca5a5';
+    alertEl.style.color  = ok ? '#166534' : '#dc2626';
+    alertEl.textContent  = msg;
+  };
+
+  if (!current || !newPwd || !confirm) { showAlert('All fields are required.', false); return; }
+  if (newPwd.length < 8)               { showAlert('New password must be at least 8 characters.', false); return; }
+  if (newPwd !== confirm)              { showAlert('New passwords do not match.', false); return; }
+
+  btn.disabled = true;
+  btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Saving…';
+
+  try {
+    const r = await fetch('/api/v1/admin/auth/change-password', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.token() },
+      body: JSON.stringify({ currentPassword: current, newPassword: newPwd })
+    });
+    const d = await r.json();
+    if (d.success) {
+      showAlert('Password updated successfully!', true);
+      document.getElementById('currentPwd').value = '';
+      document.getElementById('newPwd').value = '';
+      document.getElementById('confirmPwd').value = '';
+    } else {
+      showAlert(d.message || 'Failed to update password.', false);
+    }
+  } catch { showAlert('Server error. Please try again.', false); }
+  finally {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-save"></i>Update Password';
+  }
+}
+</script>
+</body></html>
