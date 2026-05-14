@@ -1,0 +1,51 @@
+version: '3.9'
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: qualix_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: qualix_db
+      POSTGRES_USER: qualix
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-qualix_secure_pass_2025}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qualix -d qualix_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: .
+    container_name: qualix_app
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILE: prod
+      DATABASE_URL: jdbc:postgresql://postgres:5432/qualix_db
+      DB_USERNAME: qualix
+      DB_PASSWORD: ${DB_PASSWORD:-qualix_secure_pass_2025}
+      JWT_SECRET: ${JWT_SECRET:-qualix-jwt-secret-min-32-chars-2025!}
+      JWT_EXPIRATION_MS: 86400000
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-admin@qualixconsulting.com}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-Qualix@Admin2025}
+      WA_NUMBER: ${WA_NUMBER:-919538731673}
+      PORT: 8080
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/api/v1/public/services || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  postgres_data:
+    driver: local

@@ -1,0 +1,31 @@
+# ============================================================
+# render.yaml — Render.com Deployment Blueprint
+# QUALIX Consulting Platform v3
+# ============================================================
+services:
+  - type: web
+    name: qualix-consulting-v3
+    runtime: java
+    plan: free
+    region: singapore
+
+    buildCommand: cd backend && mvn clean package -DskipTests -q
+    startCommand: >
+      java -Xmx400m -XX:+UseSerialGC -XX:MaxMetaspaceSize=100m
+      -jar backend/target/qualix-consulting-3.0.0.jar
+
+    healthCheckPath: /api/v1/public/services
+
+    envVars:
+      - key: SPRING_PROFILE
+        value: dev
+      - key: JAVA_TOOL_OPTIONS
+        value: "-Xmx400m -XX:+UseSerialGC"
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@qualixconsulting.com
+      - key: ADMIN_PASSWORD
+        value: Qualix@Admin2025
+      - key: WA_NUMBER
+        value: "919538731673"
